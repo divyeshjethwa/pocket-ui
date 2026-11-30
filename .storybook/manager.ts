@@ -26,7 +26,9 @@ addons.setConfig({
 const titleDescriptor = Object.getOwnPropertyDescriptor(Document.prototype, 'title');
 if (titleDescriptor?.get && titleDescriptor.set) {
   const { get, set } = titleDescriptor;
-  const brand = (title: string) => title.replace(/\bStorybook$/, 'PocketUI');
+  // The loading title is "<package> - Storybook"; once a page is open it's "<page> ⋅ Storybook".
+  const brand = (title: string) =>
+    / - Storybook$/.test(title) ? 'PocketUI' : title.replace(/\bStorybook$/, 'PocketUI');
   Object.defineProperty(document, 'title', {
     configurable: true,
     get: () => get.call(document) as string,

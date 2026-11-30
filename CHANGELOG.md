@@ -6,6 +6,7 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- PocketUI site icon (lime "P" on midnight): SVG favicon with a 32px PNG fallback and a 180px Apple touch icon, replacing Storybook's icon. Browser tabs read "… ⋅ PocketUI" instead of "… ⋅ Storybook".
 - **Table** component built on TanStack Table v9 (headless): typed columns (`header`, `accessor`, `cell`, `sortable`, `sortFn`, `filter`, `width`, `align`, `mobile`); sorting (Shift for multi-sort on web), debounced search, text / select / number-range filters with chips; pagination with rows per page; client or server mode (`onQueryChange`, `totalRows`); row selection with a bulk-action bar; row press and expandable rows; drag and keyboard column resizing; sticky header and first column (web); loading skeletons and empty / no-results / error states; density and striping; phone card layout below 600pt with "Load more"; table semantics, `aria-sort`, announced changes.
 - TextField `labelHidden` prop; `webStyle` and `visuallyHidden` platform helpers.
 - **Skeleton** and **SkeletonText**: loading placeholders (block, circle, paragraph) with a synced pulse that stops under Reduce Motion; hidden from screen readers.
@@ -41,6 +42,7 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Fixed
 
+- More space between the Welcome page's hero card and "What this is".
 - Disabled Buttons now look disabled. The press animation's opacity was overriding the disabled dimming, so they rendered at full strength.
 
 ### Changed
