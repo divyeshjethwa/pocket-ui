@@ -15,6 +15,7 @@ export const palette = {
   midnight900: '#15152A',
   midnight800: '#22223D',
   ink900: '#111127',
+  ink700: '#3E3E58',
   ink500: '#5C5C78',
   mist50: '#F7F7FB',
   mist100: '#EDEDF7',
@@ -22,6 +23,16 @@ export const palette = {
   white: '#FFFFFF',
   /** 4.7:1 with white text (WCAG AA). */
   red600: '#D92D4F',
+  red700: '#B4223F',
+  red300: '#FF8095',
+  /** 5.0:1 with white text. */
+  green600: '#17804A',
+  green700: '#146C3A',
+  green300: '#5BD38F',
+  /** 9.7:1 with ink text. */
+  amber400: '#F2B01E',
+  amber800: '#85570A',
+  amber300: '#F5C451',
 } as const;
 
 export const spacing = {
@@ -67,8 +78,9 @@ export const fontFamilies = {
   }),
 };
 
-/** iOS-aligned type scale (pt): 17 is the iOS body size, 34 the Large Title. */
+/** iOS-aligned type scale (pt): 11 is Caption 2, 17 the iOS body size, 34 the Large Title. */
 export const fontSizes = {
+  xxs: 11,
   xs: 12,
   sm: 15,
   md: 17,

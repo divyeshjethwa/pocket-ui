@@ -6,6 +6,10 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- **Badge** component: `neutral`, `primary`, `success`, `warning` and `danger` tones; `tinted` and `solid` appearances; `sm` and `md` sizes; counts with a `max` cap ("99+"), dots, optional icon, and screen-reader labels for counts and dots.
+- `success`, `warning` and `neutral` colour roles, plus tinted variants of every status colour; all text pairs meet WCAG AA in light and dark.
+- `usePressFeedback` hook: the spring press, haptic and Reduce Motion behaviour shared by pressable components (Button now uses it).
+- `xxs` (11pt) font size, matching iOS Caption 2.
 - Component generator: `npm run new:component <Name>` scaffolds the component, story, test and index, exports it and notes it here.
 - Pull request template with the definition-of-done checklist.
 - GitHub Actions CI on every pull request and push to `main`: quality (lint, typecheck, Prettier), unit tests, story tests and Storybook build.
