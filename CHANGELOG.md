@@ -6,6 +6,7 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- **Checkbox** component: checked, unchecked and indeterminate (`aria-checked="mixed"`); spring pop on check (off under Reduce Motion); optional `label` row with `description`; haptic; Space toggles on web with a keyboard-only focus ring.
 - **Card** component: `elevated` (soft shadow in light, border in dark), `outlined` and `filled` variants; `title`, `subtitle`, edge-to-edge `media`, body and `footer`; `onPress` makes the content pressable with a gentler spring (0.98) and haptic, while footer actions stay outside it (no nested buttons); keyboard focus ring; accessible name defaults to the visible text (WCAG 2.5.3).
 - `usePressFeedback` accepts a `pressScale` override.
 - **TextField** component: iOS filled style with a label above, helper and error text below (errors announced, `aria-invalid`), clear (×) button while typing, password mode with show/hide, icons, multiline, disabled (still readable), `ref` to the input, and every TextInput prop passed through.
