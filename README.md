@@ -165,6 +165,33 @@ const [wifi, setWifi] = useState(true);
 | `stateLabels`           | "I" / "O" marks on the track (iOS On/Off Labels setting) | `false` |
 | `haptics`               | Light haptic tap on toggle (native only)                 | `true`  |
 
+#### TextField
+
+```tsx
+const [email, setEmail] = useState('');
+
+<TextField
+  label="Email"
+  value={email}
+  onChangeText={setEmail}
+  keyboardType="email-address"
+  autoComplete="email"
+  error={isValid(email) ? undefined : 'Enter a full email address.'}
+/>
+<TextField label="Password" value={pw} onChangeText={setPw} secureTextEntry />
+```
+
+| Prop                           | Values                                                                  | Default |
+| ------------------------------ | ----------------------------------------------------------------------- | ------- |
+| `label`                        | Visible label; also the accessible name                                 | —       |
+| `value` / `onChangeText`       | Controlled text                                                         | —       |
+| `helperText` / `error`         | Hint below; an error replaces it, turns the border red and is announced | —       |
+| `leftIcon` / `rightIcon`       | Any icon element                                                        | —       |
+| `clearButton`                  | iOS clear (×) button while typing                                       | `true`  |
+| `secureTextEntry`              | Password mode with a show/hide button                                   | `false` |
+| `disabled`                     | Not editable; text stays readable                                       | `false` |
+| `ref`, other `TextInput` props | Passed through (`keyboardType`, `autoComplete`, `multiline`…)           | —       |
+
 Build your own components on the same tokens with `useTheme()`:
 
 ```tsx

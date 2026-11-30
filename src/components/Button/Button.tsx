@@ -202,7 +202,6 @@ export function Button({
       style={[
         styles.container,
         { alignSelf: fullWidth ? 'stretch' : 'flex-start' },
-        inactive && !loading && { opacity: theme.disabledOpacity },
         animatedStyle,
         style,
       ]}
@@ -229,6 +228,8 @@ export function Button({
             backgroundColor: variantSpec.background,
             gap: sizeSpec.gap,
           },
+          // Dim here, not on the animated wrapper, whose press opacity would override it.
+          disabled && !loading && { opacity: theme.disabledOpacity },
           variantSpec.borderColor && {
             borderWidth: StyleSheet.hairlineWidth,
             borderColor: variantSpec.borderColor,
