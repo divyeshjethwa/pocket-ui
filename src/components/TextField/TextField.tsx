@@ -30,6 +30,12 @@ export interface TextFieldProps extends Omit<
 > {
   /** Visible label above the field. Also the field's accessible name. */
   label: string;
+  /**
+   * Hide the label visually but keep it for screen readers, e.g. for a search box
+   * whose placeholder and icon already make its purpose clear.
+   * @default false
+   */
+  labelHidden?: boolean;
   /** Current text. The field is controlled: update this in `onChangeText`. */
   value: string;
   /** Called with the new text on every change. */
@@ -72,6 +78,7 @@ const ICON_SIZE = 20;
  */
 export function TextField({
   label,
+  labelHidden = false,
   value,
   onChangeText,
   helperText,
@@ -124,16 +131,18 @@ export function TextField({
 
   return (
     <View style={[styles.container, { gap: theme.spacing.xs + theme.spacing.xxs }, style]}>
-      <Text
-        style={{
-          color: theme.colors.text,
-          fontFamily: theme.typography.families.body,
-          fontSize: theme.typography.sizes.sm,
-          fontWeight: theme.typography.weights.medium,
-        }}
-      >
-        {label}
-      </Text>
+      {!labelHidden && (
+        <Text
+          style={{
+            color: theme.colors.text,
+            fontFamily: theme.typography.families.body,
+            fontSize: theme.typography.sizes.sm,
+            fontWeight: theme.typography.weights.medium,
+          }}
+        >
+          {label}
+        </Text>
+      )}
 
       <View
         style={[

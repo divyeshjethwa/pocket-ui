@@ -6,6 +6,8 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- **Table** component built on TanStack Table v9 (headless): typed columns (`header`, `accessor`, `cell`, `sortable`, `sortFn`, `filter`, `width`, `align`, `mobile`); sorting (Shift for multi-sort on web), debounced search, text / select / number-range filters with chips; pagination with rows per page; client or server mode (`onQueryChange`, `totalRows`); row selection with a bulk-action bar; row press and expandable rows; drag and keyboard column resizing; sticky header and first column (web); loading skeletons and empty / no-results / error states; density and striping; phone card layout below 600pt with "Load more"; table semantics, `aria-sort`, announced changes.
+- TextField `labelHidden` prop; `webStyle` and `visuallyHidden` platform helpers.
 - **Skeleton** and **SkeletonText**: loading placeholders (block, circle, paragraph) with a synced pulse that stops under Reduce Motion; hidden from screen readers.
 - **Popover**: anchored floating panel (opens below, flips above, stays on screen), spring scale-in (fade under Reduce Motion), closes on outside tap, Escape or back; named dialog on web.
 - **Menu**: iOS-style pop-up menu with separators, checkmarks (`single` / `multiple` selection), destructive items, icons and disabled items; ARIA menu keyboard pattern on web with focus return; haptic on choose.

@@ -42,6 +42,8 @@ SHOTS=(
   "switch-dark|path=/story/components-switch--settings-rows&globals=theme:dark&panel=false"
   "textfield-light|path=/story/components-textfield--sign-up-form&globals=theme:light&panel=false"
   "badge-dark|path=/story/components-badge--in-context&globals=theme:dark&panel=false"
+  "table-light|path=/story/components-table--contacts&globals=theme:light&panel=false"
+  "table-phone-dark|path=/story/components-table--phone-call-logs&globals=theme:dark&panel=false"
   "colors-light|path=/story/foundations-colors--semantic-roles&globals=theme:light&panel=false"
   "colors-dark-a11y|path=/story/foundations-colors--semantic-roles&globals=theme:dark&addonPanel=storybook/a11y/panel"
   "mobile-dark|path=/story/foundations-colors--semantic-roles&globals=theme:dark;viewport:mobile&panel=false"
