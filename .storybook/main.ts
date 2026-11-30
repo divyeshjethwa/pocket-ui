@@ -19,6 +19,8 @@ const config: StorybookConfig = {
       },
     },
   },
+  // favicon.svg here replaces Storybook's own tab icon; the PNGs are linked in manager-head.html.
+  staticDirs: ['./public'],
   docs: {
     defaultName: 'Docs',
   },
