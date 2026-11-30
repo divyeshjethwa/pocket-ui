@@ -56,6 +56,8 @@ export interface ThemeColors {
   controlTrack: string;
   /** Thumb of switches and sliders. */
   controlThumb: string;
+  /** Filled background of text fields (iOS tertiary system fill). */
+  fieldFill: string;
 }
 
 export interface Theme {
@@ -126,6 +128,7 @@ export const lightTheme: Theme = {
     focusRing: palette.indigo400,
     controlTrack: 'rgba(120, 120, 128, 0.16)',
     controlThumb: palette.white,
+    fieldFill: 'rgba(118, 118, 128, 0.12)',
   },
   ...shared,
 };
@@ -166,6 +169,7 @@ export const darkTheme: Theme = {
     focusRing: palette.lime400,
     controlTrack: 'rgba(120, 120, 128, 0.32)',
     controlThumb: palette.white,
+    fieldFill: 'rgba(118, 118, 128, 0.24)',
   },
   ...shared,
 };

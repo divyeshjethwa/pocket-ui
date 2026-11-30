@@ -6,6 +6,8 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- **TextField** component: iOS filled style with a label above, helper and error text below (errors announced, `aria-invalid`), clear (×) button while typing, password mode with show/hide, icons, multiline, disabled (still readable), `ref` to the input, and every TextInput prop passed through.
+- `fieldFill` colour role.
 - **Switch** component: iOS proportions (51×31pt) with a spring-animated thumb, light haptic, Reduce Motion fade, Settings-style rows (`label`, `description`), `stateLabels` (iOS On/Off Labels), `disabled`; keyboard support on web (Space and Enter) with a keyboard-only focus ring.
 - `controlTrack`, `controlThumb` colour roles and `shadows` tokens.
 - **Badge** component: `neutral`, `primary`, `success`, `warning` and `danger` tones; `tinted` and `solid` appearances; `sm` and `md` sizes; counts with a `max` cap ("99+"), dots, optional icon, and screen-reader labels for counts and dots.
@@ -25,6 +27,10 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 - Platform wrappers for haptics and blur, with web fallbacks.
 - Jest + React Native Testing Library setup (`npm test`).
 - Phosphor icons in stories.
+
+### Fixed
+
+- Disabled Buttons now look disabled. The press animation's opacity was overriding the disabled dimming, so they rendered at full strength.
 
 ### Changed
 

@@ -59,6 +59,12 @@ describe('Button', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
+  it('looks dimmed when disabled', async () => {
+    await renderButton(<Button disabled>Continue</Button>);
+
+    expect(screen.getByRole('button', { name: 'Continue' })).toHaveStyle({ opacity: 0.4 });
+  });
+
   it('shows a spinner, reports busy and ignores presses while loading', async () => {
     const onPress = jest.fn();
     const user = userEvent.setup();
