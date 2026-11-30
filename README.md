@@ -129,6 +129,24 @@ export default function Checkout() {
 | `fullWidth`              | Stretch to the container width                            | `false`   |
 | `haptics`                | Light haptic tap on press (native only)                   | `true`    |
 
+#### Badge
+
+```tsx
+<Badge tone="success">Paid</Badge>
+<Badge appearance="solid" tone="danger" count={120} />  {/* shows "99+", reads "120 notifications" */}
+<Badge dot accessibilityLabel="Unread" />
+```
+
+| Prop                 | Values                                                  | Default   |
+| -------------------- | ------------------------------------------------------- | --------- |
+| `tone`               | `neutral` `primary` `success` `warning` `danger`        | `primary` |
+| `appearance`         | `tinted` (soft iOS fill) `solid`                        | `tinted`  |
+| `size`               | `sm` `md`                                               | `md`      |
+| `count` / `max`      | Number badge; above `max` shows `max+`                  | — / `99`  |
+| `dot`                | Small dot with no text                                  | `false`   |
+| `icon`               | Any icon element                                        | —         |
+| `accessibilityLabel` | Overrides the announced label (counts and dots get one) | —         |
+
 Build your own components on the same tokens with `useTheme()`:
 
 ```tsx

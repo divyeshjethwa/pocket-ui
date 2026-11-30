@@ -1,13 +1,6 @@
-import {
-  cloneElement,
-  isValidElement,
-  useCallback,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import {
   ActivityIndicator,
-  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -17,17 +10,11 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withSpring,
-  withTiming,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 
 import { useFocusVisible } from '../../hooks/useFocusVisible';
+import { usePressFeedback } from '../../hooks/usePressFeedback';
 import { BlurFill } from '../../platform/BlurFill';
-import { lightImpact } from '../../platform/haptics';
 import { useTheme, type Theme } from '../../theme';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'glass';
@@ -191,38 +178,17 @@ export function Button({
   style,
 }: ButtonProps) {
   const theme = useTheme();
-  const reduceMotion = useReducedMotion();
   const { focusVisible, onFocus, onBlur } = useFocusVisible();
 
   const sizeSpec = getSizeSpec(theme, size);
   const variantSpec = getVariantSpec(theme, variant);
   const inactive = disabled || loading;
 
-  const pressed = useSharedValue(0);
-  const animatedStyle = useAnimatedStyle(() => {
-    const progress = pressed.get();
-    const scale = 1 - progress * (1 - theme.motion.pressScale);
-    const opacity = 1 - progress * (1 - variantSpec.pressedOpacity);
-    return {
-      opacity,
-      transform: [{ scale: reduceMotion ? 1 : scale }],
-    };
-  });
-
-  const handlePressIn = useCallback(() => {
-    pressed.set(
-      reduceMotion ? withTiming(1, { duration: 80 }) : withSpring(1, theme.motion.pressSpring),
-    );
-    if (haptics && Platform.OS !== 'web') {
-      lightImpact();
-    }
-  }, [haptics, pressed, reduceMotion, theme.motion.pressSpring]);
-
-  const handlePressOut = useCallback(() => {
-    pressed.set(
-      reduceMotion ? withTiming(0, { duration: 120 }) : withSpring(0, theme.motion.pressSpring),
-    );
-  }, [pressed, reduceMotion, theme.motion.pressSpring]);
+  const {
+    animatedStyle,
+    onPressIn: handlePressIn,
+    onPressOut: handlePressOut,
+  } = usePressFeedback({ pressedOpacity: variantSpec.pressedOpacity, haptics });
 
   // Small buttons keep a 44pt touch area, per the Apple HIG.
   const hitInset = Math.max(0, (theme.minTouchTarget - sizeSpec.height) / 2);

@@ -31,6 +31,22 @@ export interface ThemeColors {
   onPrimaryTint: string;
   danger: string;
   onDanger: string;
+  /** Soft danger fill and the text on it. */
+  dangerTint: string;
+  onDangerTint: string;
+  success: string;
+  onSuccess: string;
+  successTint: string;
+  onSuccessTint: string;
+  warning: string;
+  onWarning: string;
+  warningTint: string;
+  onWarningTint: string;
+  /** Low-emphasis grey for neutral status. */
+  neutral: string;
+  onNeutral: string;
+  neutralTint: string;
+  onNeutralTint: string;
   /** Translucent fill layered over the blur for glass surfaces. */
   glassFill: string;
   glassBorder: string;
@@ -84,6 +100,20 @@ export const lightTheme: Theme = {
     onPrimaryTint: palette.indigo600,
     danger: palette.red600,
     onDanger: palette.white,
+    dangerTint: 'rgba(217, 45, 79, 0.12)',
+    onDangerTint: palette.red700,
+    success: palette.green600,
+    onSuccess: palette.white,
+    successTint: 'rgba(30, 142, 78, 0.14)',
+    onSuccessTint: palette.green700,
+    warning: palette.amber400,
+    onWarning: palette.ink900,
+    warningTint: 'rgba(242, 176, 30, 0.18)',
+    onWarningTint: palette.amber800,
+    neutral: palette.ink500,
+    onNeutral: palette.white,
+    neutralTint: 'rgba(17, 17, 39, 0.08)',
+    onNeutralTint: palette.ink700,
     glassFill: 'rgba(255, 255, 255, 0.55)',
     glassBorder: 'rgba(255, 255, 255, 0.7)',
     focusRing: palette.indigo400,
@@ -108,6 +138,20 @@ export const darkTheme: Theme = {
     onPrimaryTint: palette.indigo300,
     danger: palette.red600,
     onDanger: palette.white,
+    dangerTint: 'rgba(217, 45, 79, 0.22)',
+    onDangerTint: palette.red300,
+    success: palette.green600,
+    onSuccess: palette.white,
+    successTint: 'rgba(30, 142, 78, 0.22)',
+    onSuccessTint: palette.green300,
+    warning: palette.amber400,
+    onWarning: palette.ink900,
+    warningTint: 'rgba(242, 176, 30, 0.18)',
+    onWarningTint: palette.amber300,
+    neutral: palette.mist200,
+    onNeutral: palette.ink900,
+    neutralTint: 'rgba(255, 255, 255, 0.12)',
+    onNeutralTint: palette.mist200,
     glassFill: 'rgba(255, 255, 255, 0.12)',
     glassBorder: 'rgba(255, 255, 255, 0.22)',
     focusRing: palette.lime400,
