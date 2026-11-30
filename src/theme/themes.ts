@@ -7,6 +7,7 @@ import {
   minTouchTarget,
   motion,
   palette,
+  shadows,
   radii,
   spacing,
 } from './tokens';
@@ -51,6 +52,10 @@ export interface ThemeColors {
   glassFill: string;
   glassBorder: string;
   focusRing: string;
+  /** Off-state track of switches and similar controls (iOS system fill). */
+  controlTrack: string;
+  /** Thumb of switches and sliders. */
+  controlThumb: string;
 }
 
 export interface Theme {
@@ -66,6 +71,7 @@ export interface Theme {
   };
   minTouchTarget: number;
   motion: typeof motion;
+  shadows: typeof shadows;
   disabledOpacity: number;
 }
 
@@ -80,6 +86,7 @@ const shared = {
   },
   minTouchTarget,
   motion,
+  shadows,
   disabledOpacity,
 };
 
@@ -117,6 +124,8 @@ export const lightTheme: Theme = {
     glassFill: 'rgba(255, 255, 255, 0.55)',
     glassBorder: 'rgba(255, 255, 255, 0.7)',
     focusRing: palette.indigo400,
+    controlTrack: 'rgba(120, 120, 128, 0.16)',
+    controlThumb: palette.white,
   },
   ...shared,
 };
@@ -155,6 +164,8 @@ export const darkTheme: Theme = {
     glassFill: 'rgba(255, 255, 255, 0.12)',
     glassBorder: 'rgba(255, 255, 255, 0.22)',
     focusRing: palette.lime400,
+    controlTrack: 'rgba(120, 120, 128, 0.32)',
+    controlThumb: palette.white,
   },
   ...shared,
 };
