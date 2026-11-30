@@ -9,7 +9,7 @@
 PocketUI is a library of reusable, responsive React Native components. One TypeScript codebase renders on iOS, Android and the web, and every component is documented in a live Storybook that redeploys automatically on each merge to `main`.
 
 > **Live Storybook:** [pocketui.netlify.app](https://pocketui.netlify.app/)
-> **Status:** Button, Badge, Switch, TextField, Card and Checkbox shipped; Table in progress.
+> **Status:** 12 components, including a full data Table. More landing regularly.
 
 ## Screenshots
 
@@ -41,6 +41,14 @@ PocketUI is a library of reusable, responsive React Native components. One TypeS
   <tr>
     <td align="center"><sub><b>TextField</b> — live validation, password toggle</sub></td>
     <td align="center"><sub><b>Badge</b> — statuses and counts</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/table-light.png" alt="Contacts table with search, filters, sorting, selection and status badges" /></td>
+    <td width="50%"><img src="docs/screenshots/table-phone-dark.png" alt="Call log table as cards on a phone, dark theme" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Table</b> — sort, filter, select, sticky header</sub></td>
+    <td align="center"><sub><b>Table on a phone</b> — rows become cards</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/colors-light.png" alt="Theme colour roles in light mode" /></td>
@@ -266,6 +274,59 @@ iOS-style pop-up menus anchored to their trigger: checkmarks, destructive items,
 ```
 
 Pulses gently (still under Reduce Motion) and is hidden from screen readers; mark the loading region with `aria-busy`.
+
+#### Table
+
+A reusable data table: contacts, call logs, users, products. Logic by [TanStack Table](https://tanstack.com/table) (headless); all UI, iOS feel and accessibility are PocketUI.
+
+```tsx
+const columns: TableColumn<Contact>[] = [
+  { id: 'name', header: 'Name', accessor: 'name', sortable: true, width: 200, mobile: 'title' },
+  { id: 'email', header: 'Email', accessor: 'email', mobile: 'subtitle' },
+  {
+    id: 'status',
+    header: 'Status',
+    accessor: 'status',
+    sortable: true,
+    mobile: 'badge',
+    filter: { type: 'select', options: statusOptions },
+    cell: (row) => <Badge tone={tones[row.status]}>{labels[row.status]}</Badge>,
+  },
+  {
+    id: 'calls',
+    header: 'Calls',
+    accessor: 'calls',
+    align: 'end',
+    filter: { type: 'numberRange' },
+  },
+];
+
+<Table
+  title="Contacts"
+  accessibilityLabel="Contacts"
+  data={contacts}
+  columns={columns} // keep stable: module scope or useMemo
+  getRowId={(c) => c.id}
+  selectable
+  bulkActions={({ ids, clear }) => <Button onPress={() => remove(ids).then(clear)}>Delete</Button>}
+  onRowPress={(c) => open(c.id)}
+  renderExpanded={(c) => <Notes contact={c} />}
+/>;
+```
+
+**Server data:** `mode="server"`, pass the current page as `data` plus `totalRows`, and fetch in `onQueryChange({ sort, filters, search, pageIndex, pageSize })` (called on mount and on every change; search is debounced).
+
+| Column option                                | What it does                                                               |
+| -------------------------------------------- | -------------------------------------------------------------------------- |
+| `header`, `accessor`                         | Header text; a row key or `(row) => value` used to sort, filter and search |
+| `cell`                                       | Custom content; receives `{ layout: 'table' \| 'card' }` to adapt          |
+| `sortable`, `sortFn`                         | Sort by pressing the header; optional custom comparator                    |
+| `filter`                                     | `text`, `select` (multi) or `numberRange`, shown in the Filters panel      |
+| `width`, `minWidth`, `maxWidth`, `resizable` | Widths in pt; drag or arrow-key resizing on web                            |
+| `align`                                      | `start`, `center`, `end`                                                   |
+| `mobile`                                     | `title`, `subtitle`, `badge`, `meta` or `hidden` in the phone card layout  |
+
+Also: pagination (rows per page, "1–25 of 312"), sticky header and first column, loading skeletons, empty / no-results / error states, `density` and `striped`, real table semantics with `aria-sort`, and sort / page / selection changes announced to screen readers. Below 600pt wide, rows become cards with "Load more".
 
 Build your own components on the same tokens with `useTheme()`:
 
