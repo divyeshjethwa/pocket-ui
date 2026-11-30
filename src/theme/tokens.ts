@@ -119,6 +119,8 @@ export const shadows = {
   thumb: '0px 3px 8px rgba(0, 0, 0, 0.15), 0px 1px 1px rgba(0, 0, 0, 0.16)',
   /** Elevated cards in light mode. */
   card: '0px 1px 2px rgba(17, 17, 39, 0.06), 0px 8px 24px rgba(17, 17, 39, 0.08)',
+  /** Menus and popovers, which float above everything. */
+  popover: '0px 2px 8px rgba(0, 0, 0, 0.10), 0px 12px 40px rgba(0, 0, 0, 0.22)',
 } as const;
 
 /** Opacity for disabled controls. */

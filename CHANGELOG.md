@@ -6,6 +6,11 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- **Popover**: anchored floating panel (opens below, flips above, stays on screen), spring scale-in (fade under Reduce Motion), closes on outside tap, Escape or back; named dialog on web.
+- **Menu**: iOS-style pop-up menu with separators, checkmarks (`single` / `multiple` selection), destructive items, icons and disabled items; ARIA menu keyboard pattern on web with focus return; haptic on choose.
+- **Select**: single or multiple choice on top of Menu; `field` (label, helper, error) and `compact` (pill) variants; iOS up-and-down chevron; name includes the current value.
+- Button: `hasPopup` and `expanded` props for menu triggers.
+- `webAria` helper for ARIA attributes react-native-web supports but React Native's types don't list; `popover` shadow token.
 - **Checkbox** component: checked, unchecked and indeterminate (`aria-checked="mixed"`); spring pop on check (off under Reduce Motion); optional `label` row with `description`; haptic; Space toggles on web with a keyboard-only focus ring.
 - **Card** component: `elevated` (soft shadow in light, border in dark), `outlined` and `filled` variants; `title`, `subtitle`, edge-to-edge `media`, body and `footer`; `onPress` makes the content pressable with a gentler spring (0.98) and haptic, while footer actions stay outside it (no nested buttons); keyboard focus ring; accessible name defaults to the visible text (WCAG 2.5.3).
 - `usePressFeedback` accepts a `pressScale` override.

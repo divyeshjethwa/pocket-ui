@@ -14,6 +14,7 @@ import Animated from 'react-native-reanimated';
 
 import { useFocusVisible } from '../../hooks/useFocusVisible';
 import { usePressFeedback } from '../../hooks/usePressFeedback';
+import { webAria } from '../../platform/aria';
 import { BlurFill } from '../../platform/BlurFill';
 import { useTheme, type Theme } from '../../theme';
 
@@ -69,6 +70,10 @@ export interface ButtonProps {
   accessibilityLabel?: string;
   /** Extra description read after the label, e.g. what happens on press. */
   accessibilityHint?: string;
+  /** Set when the button opens a menu or popover, so screen readers announce it. */
+  hasPopup?: boolean;
+  /** Whether the menu or section the button controls is open (`aria-expanded`). */
+  expanded?: boolean;
   /** Used to find the button in tests. */
   testID?: string;
   /** Extra styles for the outer container (margins, alignment). */
@@ -174,6 +179,8 @@ export function Button({
   haptics = true,
   accessibilityLabel,
   accessibilityHint,
+  hasPopup,
+  expanded,
   testID,
   style,
 }: ButtonProps) {
@@ -218,6 +225,8 @@ export function Button({
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel ?? children}
         accessibilityHint={accessibilityHint}
+        aria-expanded={expanded}
+        {...webAria({ 'aria-haspopup': hasPopup ? 'menu' : undefined })}
         accessibilityState={{ disabled: inactive, busy: loading }}
         style={[
           styles.pressable,

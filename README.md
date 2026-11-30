@@ -241,6 +241,22 @@ const [email, setEmail] = useState('');
 
 `checked` is `true`, `false` or `'indeterminate'`; also `label`, `description`, `disabled`, `haptics`. Space toggles on web.
 
+#### Select, Menu and Popover
+
+```tsx
+<Select label="Country" options={countries} value={country} onValueChange={setCountry} />
+<Select multiple label="Call types" options={types} value={selected} onValueChange={setSelected} />
+<Select variant="compact" accessibilityLabel="Rows per page" options={sizes} value={25} onValueChange={setSize} />
+
+<Menu
+  accessibilityLabel="Contact actions"
+  trigger={(props) => <Button {...props}>Actions</Button>}
+  items={[{ key: 'edit', label: 'Edit', icon: <PencilSimple /> }, 'separator', { key: 'delete', label: 'Delete', destructive: true, onSelect: remove }]}
+/>
+```
+
+iOS-style pop-up menus anchored to their trigger: checkmarks, destructive items, icons, separators, flip above when there's no room. Web keyboard: arrows, Home/End, Enter/Space, Escape/Tab, focus returns to the trigger. `Popover` is the anchored panel underneath, usable on its own.
+
 Build your own components on the same tokens with `useTheme()`:
 
 ```tsx
