@@ -9,7 +9,7 @@
 PocketUI is a library of reusable, responsive React Native components. One TypeScript codebase renders on iOS, Android and the web, and every component is documented in a live Storybook that redeploys automatically on each merge to `main`.
 
 > **Live Storybook:** [pocketui.netlify.app](https://pocketui.netlify.app/)
-> **Status:** five components (Button, Badge, Switch, TextField, Card), more landing regularly.
+> **Status:** Button, Badge, Switch, TextField, Card and Checkbox shipped; Table in progress.
 
 ## Screenshots
 
@@ -231,6 +231,15 @@ const [email, setEmail] = useState('');
 | `footer`                      | Actions at the bottom; stays outside the pressable area                    | —          |
 | `onPress`                     | Makes the content pressable (spring + haptic, a button for screen readers) | —          |
 | `accessibilityLabel` / `Hint` | Name defaults to the card's visible text                                   | —          |
+
+#### Checkbox
+
+```tsx
+<Checkbox checked={agree} onCheckedChange={setAgree} label="I accept the terms" />
+<Checkbox checked={someSelected ? 'indeterminate' : allSelected} onCheckedChange={toggleAll} accessibilityLabel="Select all rows" />
+```
+
+`checked` is `true`, `false` or `'indeterminate'`; also `label`, `description`, `disabled`, `haptics`. Space toggles on web.
 
 Build your own components on the same tokens with `useTheme()`:
 
