@@ -10,5 +10,6 @@ export * from './components/Checkbox';
 export * from './components/Menu';
 export * from './components/Popover';
 export * from './components/Select';
+export * from './components/Skeleton';
 export * from './components/Switch';
 export * from './components/TextField';

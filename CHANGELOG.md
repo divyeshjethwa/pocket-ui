@@ -6,6 +6,7 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- **Skeleton** and **SkeletonText**: loading placeholders (block, circle, paragraph) with a synced pulse that stops under Reduce Motion; hidden from screen readers.
 - **Popover**: anchored floating panel (opens below, flips above, stays on screen), spring scale-in (fade under Reduce Motion), closes on outside tap, Escape or back; named dialog on web.
 - **Menu**: iOS-style pop-up menu with separators, checkmarks (`single` / `multiple` selection), destructive items, icons and disabled items; ARIA menu keyboard pattern on web with focus return; haptic on choose.
 - **Select**: single or multiple choice on top of Menu; `field` (label, helper, error) and `compact` (pill) variants; iOS up-and-down chevron; name includes the current value.

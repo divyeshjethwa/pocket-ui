@@ -257,6 +257,16 @@ const [email, setEmail] = useState('');
 
 iOS-style pop-up menus anchored to their trigger: checkmarks, destructive items, icons, separators, flip above when there's no room. Web keyboard: arrows, Home/End, Enter/Space, Escape/Tab, focus returns to the trigger. `Popover` is the anchored panel underneath, usable on its own.
 
+#### Skeleton
+
+```tsx
+<Skeleton circle height={40} />            {/* avatar */}
+<Skeleton width="60%" height={16} />       {/* a line of text */}
+<SkeletonText lines={3} />                 {/* a paragraph */}
+```
+
+Pulses gently (still under Reduce Motion) and is hidden from screen readers; mark the loading region with `aria-busy`.
+
 Build your own components on the same tokens with `useTheme()`:
 
 ```tsx
