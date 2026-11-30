@@ -6,6 +6,8 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- **Switch** component: iOS proportions (51×31pt) with a spring-animated thumb, light haptic, Reduce Motion fade, Settings-style rows (`label`, `description`), `stateLabels` (iOS On/Off Labels), `disabled`; keyboard support on web (Space and Enter) with a keyboard-only focus ring.
+- `controlTrack`, `controlThumb` colour roles and `shadows` tokens.
 - **Badge** component: `neutral`, `primary`, `success`, `warning` and `danger` tones; `tinted` and `solid` appearances; `sm` and `md` sizes; counts with a `max` cap ("99+"), dots, optional icon, and screen-reader labels for counts and dots.
 - `success`, `warning` and `neutral` colour roles, plus tinted variants of every status colour; all text pairs meet WCAG AA in light and dark.
 - `usePressFeedback` hook: the spring press, haptic and Reduce Motion behaviour shared by pressable components (Button now uses it).

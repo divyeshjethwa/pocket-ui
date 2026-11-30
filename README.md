@@ -147,6 +147,24 @@ export default function Checkout() {
 | `icon`               | Any icon element                                        | —         |
 | `accessibilityLabel` | Overrides the announced label (counts and dots get one) | —         |
 
+#### Switch
+
+```tsx
+const [wifi, setWifi] = useState(true);
+
+<Switch value={wifi} onValueChange={setWifi} label="Wi-Fi" />  {/* Settings-style row */}
+<Switch value={wifi} onValueChange={setWifi} accessibilityLabel="Wi-Fi" />  {/* bare switch */}
+```
+
+| Prop                    | Values                                                   | Default |
+| ----------------------- | -------------------------------------------------------- | ------- |
+| `value`                 | On or off (controlled)                                   | —       |
+| `onValueChange`         | Called with the new value                                | —       |
+| `label` / `description` | Turns it into a tappable Settings-style row              | —       |
+| `disabled`              | Dims it and ignores presses                              | `false` |
+| `stateLabels`           | "I" / "O" marks on the track (iOS On/Off Labels setting) | `false` |
+| `haptics`               | Light haptic tap on toggle (native only)                 | `true`  |
+
 Build your own components on the same tokens with `useTheme()`:
 
 ```tsx

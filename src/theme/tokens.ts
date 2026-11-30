@@ -113,5 +113,13 @@ export const motion = {
   pressSpring: { damping: 20, stiffness: 420, mass: 0.6 },
 } as const;
 
+/** Soft, iOS-style shadows (CSS box-shadow syntax, supported by React Native's `boxShadow`). */
+export const shadows = {
+  /** Switch thumb: a tight lift. */
+  thumb: '0px 3px 8px rgba(0, 0, 0, 0.15), 0px 1px 1px rgba(0, 0, 0, 0.16)',
+  /** Elevated cards in light mode. */
+  card: '0px 1px 2px rgba(17, 17, 39, 0.06), 0px 8px 24px rgba(17, 17, 39, 0.08)',
+} as const;
+
 /** Opacity for disabled controls. */
 export const disabledOpacity = 0.4;
