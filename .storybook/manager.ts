@@ -20,3 +20,17 @@ addons.setConfig({
     fontCode: 'ui-monospace, "SF Mono", Menlo, monospace',
   }),
 });
+
+// Storybook hard-codes "Storybook" into the browser tab title ("Button - Docs ⋅ Storybook").
+// Rewrite every title it sets so the tab reads "… ⋅ PocketUI".
+const titleDescriptor = Object.getOwnPropertyDescriptor(Document.prototype, 'title');
+if (titleDescriptor?.get && titleDescriptor.set) {
+  const { get, set } = titleDescriptor;
+  const brand = (title: string) => title.replace(/\bStorybook$/, 'PocketUI');
+  Object.defineProperty(document, 'title', {
+    configurable: true,
+    get: () => get.call(document) as string,
+    set: (title: string) => set.call(document, brand(title)),
+  });
+  document.title = get.call(document) as string;
+}
