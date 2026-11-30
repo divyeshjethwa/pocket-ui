@@ -9,7 +9,7 @@
 PocketUI is a library of reusable, responsive React Native components. One TypeScript codebase renders on iOS, Android and the web, and every component is documented in a live Storybook that redeploys automatically on each merge to `main`.
 
 > **Live Storybook:** [pocketui.netlify.app](https://pocketui.netlify.app/)
-> **Status:** first component (Button) shipped — components land roughly daily.
+> **Status:** five components (Button, Badge, Switch, TextField, Card), more landing regularly.
 
 ## Screenshots
 
@@ -25,6 +25,22 @@ PocketUI is a library of reusable, responsive React Native components. One TypeS
   <tr>
     <td align="center"><sub><b>Button</b> — primary, tinted, plain, destructive, glass</sub></td>
     <td align="center"><sub><b>Dark mode</b> — frosted glass over colour</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/card-light.png" alt="Product card with media, badges and footer buttons, light theme" /></td>
+    <td width="50%"><img src="docs/screenshots/switch-dark.png" alt="iOS-style switches in Settings rows, dark theme" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Card</b> — media, badges, footer actions</sub></td>
+    <td align="center"><sub><b>Switch</b> — iOS Settings rows</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/textfield-light.png" alt="Sign-up form with text fields, live validation and a password toggle" /></td>
+    <td width="50%"><img src="docs/screenshots/badge-dark.png" alt="Status and count badges in a list, dark theme" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>TextField</b> — live validation, password toggle</sub></td>
+    <td align="center"><sub><b>Badge</b> — statuses and counts</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/colors-light.png" alt="Theme colour roles in light mode" /></td>
@@ -191,6 +207,30 @@ const [email, setEmail] = useState('');
 | `secureTextEntry`              | Password mode with a show/hide button                                   | `false` |
 | `disabled`                     | Not editable; text stays readable                                       | `false` |
 | `ref`, other `TextInput` props | Passed through (`keyboardType`, `autoComplete`, `multiline`…)           | —       |
+
+#### Card
+
+```tsx
+<Card
+  title="Studio headphones"
+  subtitle="Wireless · 40h battery"
+  media={<Image source={photo} style={{ height: 150 }} />}
+  footer={<Button size="sm">Add to bag</Button>}
+>
+  <Badge tone="success">New</Badge>
+</Card>
+
+<Card title="Order #1042" subtitle="2 items · $48.00" onPress={openOrder} />  {/* pressable */}
+```
+
+| Prop                          | Values                                                                     | Default    |
+| ----------------------------- | -------------------------------------------------------------------------- | ---------- |
+| `variant`                     | `elevated` (shadow in light, border in dark) `outlined` `filled`           | `elevated` |
+| `title` / `subtitle`          | Header text                                                                | —          |
+| `media`                       | Edge-to-edge content at the top, e.g. an image                             | —          |
+| `footer`                      | Actions at the bottom; stays outside the pressable area                    | —          |
+| `onPress`                     | Makes the content pressable (spring + haptic, a button for screen readers) | —          |
+| `accessibilityLabel` / `Hint` | Name defaults to the card's visible text                                   | —          |
 
 Build your own components on the same tokens with `useTheme()`:
 

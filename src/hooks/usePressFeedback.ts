@@ -16,8 +16,10 @@ export interface PressFeedbackOptions {
   pressedOpacity?: number;
   /** Light haptic tap on press-in (native only). @default true */
   haptics?: boolean;
-  /** Scale the control down while pressed. Set false for large surfaces. @default true */
+  /** Scale the control down while pressed. @default true */
   scale?: boolean;
+  /** Scale while pressed; large surfaces such as cards look better closer to 1. @default theme.motion.pressScale (0.97) */
+  pressScale?: number;
 }
 
 /**
@@ -32,11 +34,13 @@ export function usePressFeedback({
   pressedOpacity = 0.85,
   haptics = true,
   scale = true,
+  pressScale: pressScaleOption,
 }: PressFeedbackOptions = {}) {
   const theme = useTheme();
   const reduceMotion = useReducedMotion();
   const pressed = useSharedValue(0);
-  const { pressScale, pressSpring } = theme.motion;
+  const { pressSpring } = theme.motion;
+  const pressScale = pressScaleOption ?? theme.motion.pressScale;
 
   const animatedStyle = useAnimatedStyle(() => {
     const progress = pressed.get();
