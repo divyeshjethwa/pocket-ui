@@ -58,6 +58,8 @@ export interface ThemeColors {
   controlThumb: string;
   /** Filled background of text fields (iOS tertiary system fill). */
   fieldFill: string;
+  /** Dims the screen behind sheets and dialogs. */
+  scrim: string;
 }
 
 export interface Theme {
@@ -129,6 +131,7 @@ export const lightTheme: Theme = {
     controlTrack: 'rgba(120, 120, 128, 0.16)',
     controlThumb: palette.white,
     fieldFill: 'rgba(118, 118, 128, 0.12)',
+    scrim: 'rgba(11, 11, 20, 0.4)',
   },
   ...shared,
 };
@@ -170,6 +173,7 @@ export const darkTheme: Theme = {
     controlTrack: 'rgba(120, 120, 128, 0.32)',
     controlThumb: palette.white,
     fieldFill: 'rgba(118, 118, 128, 0.24)',
+    scrim: 'rgba(0, 0, 0, 0.6)',
   },
   ...shared,
 };

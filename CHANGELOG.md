@@ -6,6 +6,8 @@ All notable changes to PocketUI are recorded here. The format follows [Keep a Ch
 
 ### Added
 
+- **BottomSheet**: iOS-style sheet with `content`, `medium` and `large` detents; drag (with flick speed) between them, tap the grabber to switch, swipe down to close; backdrop tap, close button, Escape, Android back and the VoiceOver escape gesture close it unless `dismissible={false}`; pinned `footer`; content scrolls when taller than the sheet; moves up with the keyboard on iOS; centred dialog on screens 600pt and wider (`adaptive`); focus trapped and returned on web; light haptic on detent change; fade under Reduce Motion.
+- `scrim` colour role (dims the screen behind sheets) and `aria-level` in `webAria`.
 - PocketUI site icon (lime "P" on midnight): SVG favicon with a 32px PNG fallback and a 180px Apple touch icon, replacing Storybook's icon. Browser tabs read "… ⋅ PocketUI" instead of "… ⋅ Storybook".
 - **Table** component built on TanStack Table v9 (headless): typed columns (`header`, `accessor`, `cell`, `sortable`, `sortFn`, `filter`, `width`, `align`, `mobile`); sorting (Shift for multi-sort on web), debounced search, text / select / number-range filters with chips; pagination with rows per page; client or server mode (`onQueryChange`, `totalRows`); row selection with a bulk-action bar; row press and expandable rows; drag and keyboard column resizing; sticky header and first column (web); loading skeletons and empty / no-results / error states; density and striping; phone card layout below 600pt with "Load more"; table semantics, `aria-sort`, announced changes.
 - TextField `labelHidden` prop; `webStyle` and `visuallyHidden` platform helpers.
