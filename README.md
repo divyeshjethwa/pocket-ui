@@ -265,6 +265,26 @@ const [email, setEmail] = useState('');
 
 iOS-style pop-up menus anchored to their trigger: checkmarks, destructive items, icons, separators, flip above when there's no room. Web keyboard: arrows, Home/End, Enter/Space, Escape/Tab, focus returns to the trigger. `Popover` is the anchored panel underneath, usable on its own.
 
+#### BottomSheet
+
+```tsx
+<BottomSheet
+  visible={open}
+  onClose={() => setOpen(false)}
+  title="Choose office"
+  detents={['medium', 'large']}
+  footer={
+    <Button fullWidth onPress={save}>
+      Done
+    </Button>
+  }
+>
+  <OfficeList />
+</BottomSheet>
+```
+
+An iOS-style sheet that rests at `content`, `medium` or `large` heights. Drag the grabber or header between them (or tap the grabber), swipe down to close; a backdrop tap, the close button, Escape and Android back close it too. Set `dismissible={false}` for choices that need an answer. On screens 600pt and wider it becomes a centred dialog (`adaptive={false}` keeps the sheet). Focus stays inside while open and returns to the trigger (web); it fades under Reduce Motion. Pass `bottomInset` from `react-native-safe-area-context` to clear the home indicator.
+
 #### Skeleton
 
 ```tsx

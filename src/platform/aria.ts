@@ -18,6 +18,7 @@ export interface WebAria {
   'aria-colcount'?: number;
   'aria-colspan'?: number;
   'aria-multiselectable'?: boolean;
+  'aria-level'?: number;
   tabIndex?: 0 | -1;
 }
 
